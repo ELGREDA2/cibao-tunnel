@@ -1,0 +1,26 @@
+name: Compilar Cibao Tunnel APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir codigo
+        run: unzip -o CIBAO_TUNNEL_GITHUB_LISTO.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compilar APK
+        working-directory: Android
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cibao-Tunnel-APK
+          path: Android/app/build/outputs/apk/debug/app-debug.apk
